@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use RealPanel-ST or its benchmark dataset, please cite the following work."
+title: "Input depth changes spatial gene imputation rankings in RealPanel-ST"
+version: "0.2.0"
+date-released: "2026-12-16"
+license: BSD-3-Clause
+authors:
+  - name: "RealPanel-ST Authors (author order and affiliations to be finalized prior to submission)"
+repository-code: "https://github.com/BraisedTurnipTips/RealPanel-ST"
+url: "https://huggingface.co/datasets/BraisedTurnipTips/RealPanel-ST"
+keywords:
+  - spatial transcriptomics
+  - gene imputation
+  - targeted gene panel
+  - benchmark
+preferred-citation:
+  type: article
+  title: "Input depth changes spatial gene imputation rankings in RealPanel-ST"
+  authors:
+    - name: "RealPanel-ST Authors"
+  year: 2026

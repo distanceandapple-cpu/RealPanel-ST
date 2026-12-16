@@ -1,0 +1,614 @@
+default_hf_repo: BraisedTurnipTips/RealPanel-ST
+version: 0.2.0
+license: CC-BY-4.0
+configs:
+  benchmark_panels:
+    description: Ordered effective benchmark gene panels across 13 cohorts (143 panels)
+    rows: 53317
+    columns:
+    - dataset_id
+    - panel_id
+    - position
+    - gene_id
+    - symbol
+    - mapping_status
+    - panel_sha256
+    parquet_glob: data/benchmark_panels/*.parquet
+  cohorts:
+    description: Cohort registry for 13 common cohorts plus separate CRC pairing
+    rows: 14
+    columns:
+    - cohort_id
+    - display_name
+    - species
+    - wts_donors
+    - t3a_cases
+    - visible_genes
+    - source_group
+    - common_methods
+    - t3b_tier
+    parquet_glob: data/cohorts/*.parquet
+  crc_t3b_decisions:
+    description: CRC two-donor held-out landmark and joint QC gate decisions
+    rows: 2
+    columns:
+    - donor
+    - heldout_landmarks
+    - landmark_bands
+    - landmark_median_um
+    - landmark_p90_um
+    - landmark_count_pass
+    - landmark_median_pass
+    - landmark_p90_pass
+    - passes_all_joint_metrics
+    - failed_metrics
+    parquet_glob: data/crc_t3b_decisions/*.parquet
+  crc_t3b_gene_scores:
+    description: Per-gene CRC T3b regional Spearman scores
+    rows: 16000
+    columns:
+    - donor
+    - role
+    - condition
+    - method
+    - gene
+    - spearman
+    - constant_truth
+    - constant_prediction
+    parquet_glob: data/crc_t3b_gene_scores/*.parquet
+  crc_t3b_paired_contrasts:
+    description: CRC paired regional contrasts
+    rows: 10
+    columns:
+    - test_donor
+    - method
+    - delta
+    - lo
+    - hi
+    parquet_glob: data/crc_t3b_paired_contrasts/*.parquet
+  crc_t3b_qc:
+    description: CRC two-donor 512 um joint regional QC summary
+    rows: 4
+    columns:
+    - donor
+    - role
+    - candidate_WTS_positions
+    - covered_positions
+    - coverage
+    - candidate_grid_regions
+    - qualifying_regions
+    - qc_genes
+    - qc_constant_genes
+    - qc_median_spearman
+    - coverage_pass
+    - regions_pass
+    - qc_spearman_pass
+    parquet_glob: data/crc_t3b_qc/*.parquet
+  crc_t3b_region_scores:
+    description: CRC 512 um regional scores across donors, roles, conditions, and
+      5 methods
+    rows: 80
+    columns:
+    - donor
+    - role
+    - condition
+    - method
+    - regions
+    - positions
+    - score
+    - constant_truth
+    - constant_prediction
+    parquet_glob: data/crc_t3b_region_scores/*.parquet
+  crc_t3b_regret:
+    description: CRC P2CRC<->P5CRC five-method cross-platform selection regret
+    rows: 2
+    columns:
+    - calibration_donor
+    - test_donor
+    - T0_selected
+    - T1_selected
+    - xenium_best
+    - T0_regret
+    - T1_regret
+    - D
+    - lo
+    - hi
+    - fixed_lo
+    - fixed_hi
+    - fixed_spatial_lo
+    - fixed_spatial_hi
+    - spatial_blocks
+    - target_blocks
+    - tau_b_same_region
+    parquet_glob: data/crc_t3b_regret/*.parquet
+  depth_curves:
+    description: Five-depth x four-rule x six-method scores and paired contrasts across
+      3 directions (360 rows)
+    rows: 360
+    columns:
+    - direction
+    - total
+    - rule
+    - method
+    - score
+    - lo
+    - hi
+    - delta_vs_uniform
+    - delta_lo
+    - delta_hi
+    parquet_glob: data/depth_curves/*.parquet
+  depth_gene_scores:
+    description: Per-gene five-depth spatial Spearman scores (DLPFC forward + Pancreas)
+    rows: 48000
+    columns:
+    - direction
+    - total
+    - rule
+    - method
+    - gene
+    - score
+    - delta_vs_uniform
+    parquet_glob: data/depth_gene_scores/*.parquet
+  depth_pairwise_intervals:
+    description: Within-depth pairwise pointwise and simultaneous 95% intervals (DLPFC
+      + Pancreas)
+    rows: 450
+    columns:
+    - direction
+    - total
+    - rule
+    - method_a
+    - method_b
+    - difference
+    - pointwise_lo
+    - pointwise_hi
+    - simultaneous_lo
+    - simultaneous_hi
+    parquet_glob: data/depth_pairwise_intervals/*.parquet
+  depth_winner_margins:
+    description: Uniform-thinning winner, runner-up, gaps, resampling frequencies,
+      and simultaneous separation (15 rows)
+    rows: 15
+    columns:
+    - direction
+    - total
+    - first
+    - second
+    - first_score
+    - second_score
+    - margin
+    - pairwise_lo
+    - pairwise_hi
+    - first_frequency
+    - min_simultaneous_lower
+    - distinguishable_from_all
+    parquet_glob: data/depth_winner_margins/*.parquet
+  expected_absolute_scores:
+    description: Frozen 546 main WTS absolute scores and intervals
+    rows: 1092
+    columns:
+    - dataset
+    - condition
+    - method
+    - variant
+    - score
+    - lo
+    - hi
+    - target_genes
+    - donors
+    - blocks
+    - max_block
+    - stable_blocks
+    parquet_glob: data/expected_absolute_scores/*.parquet
+  expected_cohort_atlas_regret:
+    description: Frozen per-cohort atlas regret diagnostic table
+    rows: 57
+    columns:
+    - dataset
+    - scope
+    - condition
+    - cases
+    - patient_groups
+    - regret
+    - lo
+    - hi
+    - T0_minus_regret
+    - contrast_lo
+    - contrast_hi
+    - strict_error
+    - near_optimal_0p01
+    - random_method_regret
+    - blocks
+    - max_block
+    - stable_blocks
+    - WTS_selected
+    - bootstrap_probability_of_point_choices
+    parquet_glob: data/expected_cohort_atlas_regret/*.parquet
+  expected_cohort_regret_13:
+    description: Frozen 13-cohort T3a regret recomputation table (Table 2 / S5)
+    rows: 13
+    columns:
+    - dataset
+    - display
+    - tissue
+    - source_group
+    - cases
+    - patient_groups
+    - T0_choice
+    - T1_choice
+    - T0_loss
+    - T1_loss
+    - T0_minus_T1
+    - lo
+    - hi
+    - cohort_weight
+    - nonzero
+    - WTS_choice_changed
+    parquet_glob: data/expected_cohort_regret_13/*.parquet
+  expected_panel_bias:
+    description: Frozen H1 panel attribute bias reference table
+    rows: 39
+    columns:
+    - dataset
+    - attribute
+    - primary
+    - real_genes
+    - eligible_real_genes
+    - pool_genes
+    - real_mean
+    - pool_mean
+    - difference
+    - smd
+    - KS_distance
+    - empirical_p
+    - random_mean_q025
+    - random_mean_q975
+    - real_unmapped_or_ambiguous
+    - Holm_p
+    parquet_glob: data/expected_panel_bias/*.parquet
+  expected_primary_cohort_differences:
+    description: Frozen 13 WTS T1-minus-T0 primary cohort differences
+    rows: 13
+    columns:
+    - dataset
+    - condition
+    - baseline
+    - method
+    - variant
+    - primary
+    - difference
+    - lo
+    - hi
+    - lo_bonferroni
+    - hi_bonferroni
+    - donors
+    - target_genes
+    - blocks
+    - max_block
+    - stable_blocks
+    - CI95_excludes_zero
+    - CI_Bonferroni_excludes_zero
+    parquet_glob: data/expected_primary_cohort_differences/*.parquet
+  expected_regret_summary:
+    description: Frozen 28 T3a regret summary rows across scopes and estimators
+    rows: 28
+    columns:
+    - scope
+    - estimator
+    - condition
+    - cohorts
+    - cases
+    - source_groups
+    - regret
+    - lo
+    - hi
+    - T0_minus_regret
+    - contrast_lo
+    - contrast_hi
+    - strict_error
+    - near_optimal_0p01
+    - random_method_regret
+    parquet_glob: data/expected_regret_summary/*.parquet
+  expected_replay_cases_28:
+    description: Frozen 28-case T3a regret recomputation table (Fig. 4A)
+    rows: 28
+    columns:
+    - dataset
+    - source_group
+    - assay
+    - patient
+    - patient_group
+    - independent_subset
+    - T0_choice
+    - T1_choice
+    - best_methods
+    - best_score
+    - T0_selected_score
+    - T1_selected_score
+    - T0_loss
+    - T1_loss
+    - T0_minus_T1
+    parquet_glob: data/expected_replay_cases_28/*.parquet
+  expected_scope_regret_summary:
+    description: Frozen 3-scope regret summary (all 13, separate-source 6, omit pancreas
+      5)
+    rows: 3
+    columns:
+    - scope
+    - cohorts
+    - cases
+    - sum_cohort_delta
+    - T0_loss
+    - T1_loss
+    - T0_minus_T1
+    - lo
+    - hi
+    parquet_glob: data/expected_scope_regret_summary/*.parquet
+  expected_signflip_results:
+    description: Frozen 6 exact 9-source-group sign-flip tests
+    rows: 6
+    columns:
+    - endpoint
+    - scope
+    - estimator
+    - n_cohorts
+    - sample_size
+    - source_groups
+    - effect
+    - total_patterns
+    - tail_patterns
+    - p_raw
+    - nonzero_groups
+    - best_possible_two_sided_p
+    - role
+    - p_holm
+    parquet_glob: data/expected_signflip_results/*.parquet
+  expected_source_group_contributions:
+    description: Frozen per-source-group contributions for sign-flip enumeration
+    rows: 47
+    columns:
+    - endpoint
+    - scope
+    - estimator
+    - source_group
+    - cohorts
+    - n_cohorts
+    - weight
+    - group_mean
+    - contribution
+    parquet_glob: data/expected_source_group_contributions/*.parquet
+  expected_subgroup_weights:
+    description: Frozen source-restricted subset cohort weights (Fig. 5B)
+    rows: 11
+    columns:
+    - scope
+    - dataset
+    - cases
+    - cohort_weight
+    - T0_loss
+    - T1_loss
+    - T0_minus_T1
+    parquet_glob: data/expected_subgroup_weights/*.parquet
+  expected_t3a_case_scores:
+    description: Frozen 168 T3a case x method spatial Spearman scores
+    rows: 168
+    columns:
+    - case_id
+    - method
+    - spatial_spearman
+    parquet_glob: data/expected_t3a_case_scores/*.parquet
+  fixed_targets:
+    description: Frozen 200 test target genes and block labels per cohort (2,600 rows)
+    rows: 2600
+    columns:
+    - dataset
+    - position
+    - source_gene_id
+    - gene_id
+    - block_half
+    parquet_glob: data/fixed_targets/*.parquet
+  frozen_provenance:
+    description: SHA-256 provenance manifest of frozen upstream workspace inputs
+    rows: 118
+    columns:
+    - project_relative_file
+    - bytes
+    - sha256
+    parquet_glob: data/frozen_provenance/*.parquet
+  h4_atlas_summary:
+    description: H4 supplementary Br6432 three-block atlas check
+    rows: 3
+    columns:
+    - block
+    - spots
+    - WM_spots
+    - other_assigned_spots
+    - non_ties
+    - same_direction
+    - detected_targets
+    parquet_glob: data/h4_atlas_summary/*.parquet
+  h4_bins:
+    description: H4 per-depth-band spot counts
+    rows: 88
+    columns:
+    - donor
+    - method
+    - region
+    - role
+    - spots
+    parquet_glob: data/h4_bins/*.parquet
+  h4_filter_flow:
+    description: H4 geometric exclusion flow table
+    rows: 8
+    columns:
+    - donor
+    - frozen_spots
+    - reason
+    - spots
+    - percent_of_frozen
+    parquet_glob: data/h4_filter_flow/*.parquet
+  h4_group_quality:
+    description: H4 included vs excluded spot UMI/feature/mitochondrial quality summary
+    rows: 44
+    columns:
+    - donor
+    - group
+    - spots
+    - metric
+    - median
+    - q25
+    - q75
+    - mean
+    parquet_glob: data/h4_group_quality/*.parquet
+  h4_per_gene:
+    description: H4 same-donor DLPFC Visium repeat correlations across 200 targets
+      and sensitivity modes
+    rows: 3200
+    columns:
+    - donor
+    - method
+    - gene
+    - endpoint
+    - shared_regions
+    - rho
+    parquet_glob: data/h4_per_gene/*.parquet
+  h4_repeat_summary:
+    description: H4 median/IQR repeatability summaries across donors and sensitivity
+      modes
+    rows: 16
+    columns:
+    - donor
+    - method
+    - endpoint
+    - n
+    - median
+    - q25
+    - q75
+    - nonpositive
+    parquet_glob: data/h4_repeat_summary/*.parquet
+  h4_spot_audit:
+    description: H4 3,200-spot geometric filtering and QC audit table
+    rows: 3200
+    columns:
+    - donor
+    - barcode
+    - x_hires
+    - y_hires
+    - x_fullres
+    - y_fullres
+    - depth_um
+    - reason
+    - library_umi
+    - detected_features
+    - mito_umi_percent
+    - detected_targets
+    - author_rna_domain
+    - depth_bin_um
+    parquet_glob: data/h4_spot_audit/*.parquet
+  h4_target_detection_audit:
+    description: H4 before/after target gene list and detection audit
+    rows: 2
+    columns:
+    - donor
+    - spots_all
+    - spots_included
+    - spots_excluded
+    - fixed_targets
+    - detected_all
+    - detected_included
+    - detected_excluded
+    - list_lost_after_filter
+    - finite_depth_correlations
+    - median_detection_change_vs_excluded_pp
+    - targets_higher_included
+    - targets_lower_included
+    - targets_equal_detection
+    - targets_change_at_least_10pp
+    - median_detect_rate_all
+    - median_detect_rate_included
+    - median_detect_rate_excluded
+    parquet_glob: data/h4_target_detection_audit/*.parquet
+  panel_labels:
+    description: Task and role labels for effective benchmark panels
+    rows: 678
+    columns:
+    - dataset_id
+    - panel_id
+    - panel_label
+    parquet_glob: data/panel_labels/*.parquet
+  random_panel_null:
+    description: 10,000 H1 random-panel null draws per cohort (130,000 rows)
+    rows: 130000
+    columns:
+    - dataset
+    - draw_idx
+    - mean_log1p_10k
+    - detection
+    - spatial_unit_variance
+    parquet_glob: data/random_panel_null/*.parquet
+  replay_cases:
+    description: 28 measured targeted T3a replay cases with within-cohort patient
+      group aliases
+    rows: 28
+    columns:
+    - dataset
+    - case_position
+    - case_id
+    - group_within_cohort
+    - assay
+    - units
+    - scope
+    - source_separate
+    parquet_glob: data/replay_cases/*.parquet
+  run_index:
+    description: Index and SHA-256 digests of 3,444 historical predictions across
+      574 common tasks
+    rows: 3444
+    columns:
+    - dataset
+    - task
+    - method
+    - condition
+    - run_id
+    - evaluation_id
+    - prediction_sha256
+    parquet_glob: data/run_index/*.parquet
+  sample_sources:
+    description: Registered upstream sample accessions, URLs, and SHA-256 digests
+    rows: 135
+    columns:
+    - dataset_id
+    - sample_id
+    - sample_role
+    - species
+    - platform
+    - sha256
+    - source_url_scope
+    - source_reuse_status
+    - assay_origin_id
+    - source_url
+    parquet_glob: data/sample_sources/*.parquet
+  t3a_gene_scores:
+    description: Per-target T3a replay spatial Spearman scores (28 cases x 200 targets
+      x 6 methods)
+    rows: 33600
+    columns:
+    - dataset
+    - case_position
+    - case_id
+    - target_position
+    - method
+    - spearman
+    parquet_glob: data/t3a_gene_scores/*.parquet
+  wts_gene_scores:
+    description: Per-target WTS spatial Spearman scores (13 cohorts x donors x 7 conditions
+      x 200 targets x 6 methods)
+    rows: 201600
+    columns:
+    - dataset
+    - donor_idx
+    - condition
+    - target_position
+    - method
+    - spearman
+    parquet_glob: data/wts_gene_scores/*.parquet

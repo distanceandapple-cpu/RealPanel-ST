@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "track": "CRC13 historical R + post-Nov-22 manuscript extensions",
+  "methods": [
+    "Tangram",
+    "Ridge",
+    "kNN",
+    "SpaGE",
+    "stPlus",
+    "SpaLSTF"
+  ],
+  "conditions": [
+    "T0_random",
+    "T1",
+    "T1_matched",
+    "uniform_0.5",
+    "V1_gene",
+    "V2_combined",
+    "V3_background"
+  ],
+  "target_count": 200,
+  "bootstrap_seed": 20261109,
+  "bootstrap_replicates": 10000,
+  "source_groups": {
+    "Human_Brain_DLPFC": "frontal_shared",
+    "Human_Brain_NAc": "frontal_shared",
+    "Human_Ovary": "SPATCH",
+    "Human_Liver": "SPATCH",
+    "Human_Colon_SPATCH": "SPATCH",
+    "Human_Bladder": "Cervilla",
+    "Human_Lymphoma": "Cervilla",
+    "Human_Breast": "Human_Breast",
+    "Human_Skin": "Human_Skin",
+    "Human_Pancreas": "Human_Pancreas",
+    "Human_Brain_Medulloblastoma": "Human_Brain_Medulloblastoma",
+    "Mouse_Kidney": "Mouse_Kidney",
+    "Mouse_Brain_Spotiphy": "Mouse_Brain_Spotiphy"
+  },
+  "datasets": [
+    "Human_Bladder",
+    "Human_Brain_DLPFC",
+    "Human_Brain_Medulloblastoma",
+    "Human_Brain_NAc",
+    "Human_Breast",
+    "Human_Colon_SPATCH",
+    "Human_Liver",
+    "Human_Lymphoma",
+    "Human_Ovary",
+    "Human_Pancreas",
+    "Human_Skin",
+    "Mouse_Brain_Spotiphy",
+    "Mouse_Kidney"
+  ],
+  "common_tasks": 574,
+  "common_runs": 3444,
+  "depth_directions": [
+    "DLPFC Br6432 → Br5314",
+    "DLPFC Br5314 → Br6432",
+    "Pancreas HG1 → HG2"
+  ],
+  "crc_t3b_cohort": "CRC_P2_P5",
+  "h4_donors": [
+    "Br5314",
+    "Br6432"
+  ],
+  "code_license": "BSD-3-Clause",
+  "data_license": "CC-BY-4.0"
+}
