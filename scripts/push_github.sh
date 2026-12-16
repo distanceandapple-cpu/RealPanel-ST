@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [ $# -lt 1 ]; then
   echo "Usage: bash scripts/push_github.sh <github-remote-url>"
-  echo "Example: bash scripts/push_github.sh https://github.com/BraisedTurnipTips/RealPanel-ST.git"
+  echo "Example: bash scripts/push_github.sh https://github.com/distanceandapple-cpu/RealPanel-ST.git"
   exit 1
 fi
 

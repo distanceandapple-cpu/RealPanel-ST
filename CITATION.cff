@@ -6,8 +6,8 @@ date-released: "2026-12-16"
 license: BSD-3-Clause
 authors:
   - name: "RealPanel-ST Authors (author order and affiliations to be finalized prior to submission)"
-repository-code: "https://github.com/BraisedTurnipTips/RealPanel-ST"
-url: "https://huggingface.co/datasets/BraisedTurnipTips/RealPanel-ST"
+repository-code: "https://github.com/distanceandapple-cpu/RealPanel-ST"
+url: "https://huggingface.co/datasets/yueguangpo/RealPanel-ST"
 keywords:
   - spatial transcriptomics
   - gene imputation

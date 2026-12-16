@@ -10,7 +10,7 @@ Example:
     export HF_TOKEN="hf_xxxxxxxxxxxxxxxxxxxxxxxxx"
     python scripts/upload_datasets.py \
         --dataset-dir ../hf_dataset \
-        --repo-id BraisedTurnipTips/RealPanel-ST
+        --repo-id yueguangpo/RealPanel-ST
 """
 
 from __future__ import annotations

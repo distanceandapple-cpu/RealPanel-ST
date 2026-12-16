@@ -56,9 +56,9 @@ dev = [
 realpanel-st = "realpanel_st.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/BraisedTurnipTips/RealPanel-ST"
-Repository = "https://github.com/BraisedTurnipTips/RealPanel-ST"
-Dataset = "https://huggingface.co/datasets/BraisedTurnipTips/RealPanel-ST"
+Homepage = "https://github.com/distanceandapple-cpu/RealPanel-ST"
+Repository = "https://github.com/distanceandapple-cpu/RealPanel-ST"
+Dataset = "https://huggingface.co/datasets/yueguangpo/RealPanel-ST"
 
 [tool.setuptools.packages.find]
 where = ["."]

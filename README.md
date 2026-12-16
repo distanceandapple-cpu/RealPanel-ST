@@ -1,13 +1,13 @@
 # RealPanel-ST
 
-[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-RealPanel--ST-blue.svg)](https://huggingface.co/datasets/BraisedTurnipTips/RealPanel-ST)&nbsp;
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-RealPanel--ST-blue.svg)](https://huggingface.co/datasets/yueguangpo/RealPanel-ST)&nbsp;
 [![License: BSD-3-Clause](https://img.shields.io/badge/Code%20License-BSD--3--Clause-green.svg)](LICENSE)&nbsp;
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data%20License-CC--BY--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **RealPanel-ST** is a depth-aware benchmark and evaluation toolkit for **reference-assisted spatial transcriptomics gene imputation**, separating controlled whole-transcriptome spatial (WTS) input manipulations (`T0`–`T2`) from measured targeted replay (`T3a`), cross-platform regional transfer (`T3b`), input diagnostics (`T3c`), and independent reference repeatability (`H4`).
 
 > **Manuscript:** *Input depth changes spatial gene imputation rankings in RealPanel-ST* (2026)  
-> *Note: Repository URLs and author metadata are configured with default placeholders (`BraisedTurnipTips/RealPanel-ST`) and can be updated before public upload.*
+> *Code: [`distanceandapple-cpu/RealPanel-ST`](https://github.com/distanceandapple-cpu/RealPanel-ST) · Dataset: [`yueguangpo/RealPanel-ST`](https://huggingface.co/datasets/yueguangpo/RealPanel-ST)*
 
 ---
 
@@ -74,15 +74,15 @@ All curated benchmark registries, effective panel gene lists, score-level arrays
 from datasets import load_dataset
 
 # Load per-target WTS Spearman scores across all 13 cohorts
-wts = load_dataset("BraisedTurnipTips/RealPanel-ST", "wts_gene_scores", split="test")
+wts = load_dataset("yueguangpo/RealPanel-ST", "wts_gene_scores", split="test")
 print(wts[0])
 # {'dataset': 'Human_Bladder', 'donor_idx': 0, 'condition': 'T0_random', 'target_position': 0, 'method': 'Tangram', 'spearman': ...}
 
 # Load five-depth winner margins across DLPFC (forward/reverse) and Pancreas
-margins = load_dataset("BraisedTurnipTips/RealPanel-ST", "depth_winner_margins", split="test")
+margins = load_dataset("yueguangpo/RealPanel-ST", "depth_winner_margins", split="test")
 
 # Load ordered effective benchmark panels
-panels = load_dataset("BraisedTurnipTips/RealPanel-ST", "benchmark_panels", split="test")
+panels = load_dataset("yueguangpo/RealPanel-ST", "benchmark_panels", split="test")
 ```
 
 ### Load with `realpanel_st.data` (Hub or local directory)
@@ -93,8 +93,8 @@ panels = load_dataset("BraisedTurnipTips/RealPanel-ST", "benchmark_panels", spli
 from realpanel_st.data import load_dataframe, load_cohort_scores, list_configs
 
 # Works identically with a Hub repo ID or a local hf_dataset/ directory
-df = load_dataframe("depth_winner_margins", root="BraisedTurnipTips/RealPanel-ST")
-wts_arr, t3a_arr = load_cohort_scores("Human_Breast", root="BraisedTurnipTips/RealPanel-ST")
+df = load_dataframe("depth_winner_margins", root="yueguangpo/RealPanel-ST")
+wts_arr, t3a_arr = load_cohort_scores("Human_Breast", root="yueguangpo/RealPanel-ST")
 print(wts_arr.shape, t3a_arr.shape)  # (1, 7, 200, 6) (1, 200, 6)
 ```
 
@@ -104,16 +104,16 @@ print(wts_arr.shape, t3a_arr.shape)  # (1, 7, 200, 6) (1, 200, 6)
 
 ```bash
 # 1. Inspect available dataset configs and benchmark summary
-realpanel-st info --data-root BraisedTurnipTips/RealPanel-ST
+realpanel-st info --data-root yueguangpo/RealPanel-ST
 
 # 2. Reproduce ALL primary + supplementary tables and verify numerical parity
 realpanel-st reproduce \
-    --data-root BraisedTurnipTips/RealPanel-ST \
+    --data-root yueguangpo/RealPanel-ST \
     --output outputs/reproduced
 
 # 3. Regenerate manuscript Figures 1–6 (PNG + PDF)
 realpanel-st figures \
-    --data-root BraisedTurnipTips/RealPanel-ST \
+    --data-root yueguangpo/RealPanel-ST \
     --output outputs/figures
 
 # 4. Run the standalone query-masking, auditing, thinning, and scoring smoke test

@@ -2,7 +2,7 @@
 
 Mirrors the TEDBench ``hf_datasets.py`` convention: the ``root`` parameter can
 be either a Hugging Face Hub dataset repo ID (e.g.,
-``"BraisedTurnipTips/RealPanel-ST"``) or a local directory containing the
+``"yueguangpo/RealPanel-ST"``) or a local directory containing the
 packaged Parquet dataset (``data/<config>/*.parquet``). Detection is automatic:
 if ``Path(root).is_dir()`` the Parquet files are loaded directly from disk
 without network access; otherwise the config is fetched from Hugging Face Hub
@@ -19,7 +19,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-DEFAULT_HF_REPO = os.environ.get("REALPANEL_ST_DATASET", "BraisedTurnipTips/RealPanel-ST")
+DEFAULT_HF_REPO = os.environ.get("REALPANEL_ST_DATASET", "yueguangpo/RealPanel-ST")
 
 DATASET_CONFIGS: Dict[str, str] = {
     # Core registries

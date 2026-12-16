@@ -1,4 +1,4 @@
-default_hf_repo: BraisedTurnipTips/RealPanel-ST
+default_hf_repo: yueguangpo/RealPanel-ST
 version: 0.2.0
 license: CC-BY-4.0
 configs:
