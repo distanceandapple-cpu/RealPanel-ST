@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [ $# -lt 1 ]; then
   echo "Usage: bash scripts/push_github.sh <github-remote-url>"
-  echo "Example: bash scripts/push_github.sh https://github.com/distanceandapple-cpu/RealPanel-ST.git"
+  echo "Example: bash scripts/push_github.sh git@github.com:distanceandapple-cpu/RealPanel-ST.git"
   exit 1
 fi
 
@@ -17,7 +17,7 @@ else
   git remote add origin "$REMOTE_URL"
 fi
 
-echo "Pushing branch 'main' and tag 'v0.2.0' to $REMOTE_URL ..."
+echo "Pushing branch 'main' and tag 'v0.2.1' to $REMOTE_URL ..."
 git push -u origin main
-git push origin v0.2.0
+git push origin v0.2.1
 echo "Done."

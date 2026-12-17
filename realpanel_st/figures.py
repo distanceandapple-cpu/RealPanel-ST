@@ -21,10 +21,9 @@ METHODS = ["Tangram", "Ridge", "kNN", "SpaGE", "stPlus", "SpaLSTF"]
 COL = dict(zip(METHODS, ["#075c93", "#8d6a26", "#b54120", "#127c68", "#703e9b", "#787c84"]))
 MARK = dict(zip(METHODS, ["o", "s", "^", "D", "v", "P"]))
 GRADES = {
-    1: ("Diagnostic only", "#d9dde0"),
-    2: ("One-donor regional evidence", "#f0c783"),
-    3: ("Two-donor regional exploration", "#88b8d2"),
-    4: ("Joint-QC-passed pair", "#5ab6a4"),
+    1: ("1 Diagnostic only", "#d9dde0"),
+    2: ("2 One-donor regional evidence", "#f0c783"),
+    3: ("3 Two-donor regional exploration", "#88b8d2"),
 }
 SCOPES = ["DLPFC Br6432 → Br5314", "DLPFC Br5314 → Br6432", "Pancreas HG1 → HG2"]
 RETENTION = ["4.3%", "21.6%", "50%", "75%", "100%"]
@@ -69,23 +68,22 @@ def _method_handles():
 
 
 def _figure_1(records: pd.DataFrame, out_dir: Path):
-    fig = plt.figure(figsize=(10.7, 6.3), layout="constrained")
+    assert len(records) == 13, len(records)
+    fig = plt.figure(figsize=(10.7, 6.0), layout="constrained")
     gs = fig.add_gridspec(1, 2, width_ratios=[1.1, 1.0])
     ax = fig.add_subplot(gs[0])
     diagram = fig.add_subplot(gs[1])
-    _panel(ax, "A", "Registered cohorts and separate CRC pairing")
-    ax.set(xlim=(0, 5), ylim=(15.4, -0.7))
+    _panel(ax, "A", "Common benchmark cohorts")
+    ax.set(xlim=(0, 5), ylim=(13.6, -0.7))
     ax.axis("off")
     for x, name in zip([0.04, 2.88, 3.79, 4.53], ["Cohort", "T3a cases", "Methods", "T3b tier"]):
         ax.text(x, -0.12, name, fontsize=8.3, weight="bold", ha="left" if x < 1 else "center")
     for i, row in enumerate(records.itertuples(index=False)):
-        y = i + 0.7 + (0.67 if i == 13 else 0)
-        if i == 13:
-            ax.axhline(y - 0.54, color="#b0bdc4", lw=0.9)
+        y = i + 0.7
         if i % 2 == 0:
             ax.axhspan(y - 0.42, y + 0.42, color="#f2f5f6", zorder=0)
-        ax.text(0.04, y, row.display_name, va="center", fontsize=8.6, weight="bold" if i == 13 else "normal")
-        ax.text(2.88, y, str(int(row.t3a_cases)) if i < 13 else "—", ha="center", va="center")
+        ax.text(0.04, y, row.display_name, va="center", fontsize=8.6)
+        ax.text(2.88, y, str(int(row.t3a_cases)), ha="center", va="center")
         ax.text(3.79, y, int(row.common_methods), ha="center", va="center")
         ax.scatter(4.53, y, c=GRADES[int(row.t3b_tier)][1], s=235, marker="s", edgecolor="#c1cbd1", linewidth=0.4)
         ax.text(4.53, y, int(row.t3b_tier), ha="center", va="center", fontsize=8)
@@ -218,7 +216,7 @@ def _figure_6(records: pd.DataFrame, h4_gene: pd.DataFrame, h4_sum: pd.DataFrame
     ax.barh(keys, heights, height=0.55, color=[GRADES[k][1] for k in keys])
     ax.set(yticks=keys, yticklabels=[v[0] for v in GRADES.values()], xlim=(0, 7.9), xticks=range(0, 8, 2), xlabel="Cohorts in each tier")
     for tier, number in zip(keys, heights):
-        ax.text(number + 0.12, tier, f"{number}" + (" (CRC)" if tier == 4 else ""), va="center", fontsize=9)
+        ax.text(number + 0.12, tier, f"{number}", va="center", fontsize=9)
     bx = fig.add_subplot(gs[0, 1])
     cx = fig.add_subplot(gs[1, 1], sharex=bx, sharey=bx)
     for i, (axis, row) in enumerate(zip((bx, cx), summary.itertuples(index=False))):

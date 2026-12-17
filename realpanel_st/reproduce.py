@@ -249,15 +249,7 @@ def _verify_post_nov22_tables(root, cache_dir, out: Path, regrets: dict, conditi
     summary_stats["depth_settings"] = len(depth_margins)
     summary_stats["depth_pairwise_rows"] = len(depth_pairs)
 
-    # 3. Verify separate CRC T3b regional transfer & joint QC
-    crc_qc = load_dataframe("crc_t3b_qc", root=root, cache_dir=cache_dir)
-    crc_regret = load_dataframe("crc_t3b_regret", root=root, cache_dir=cache_dir)
-    crc_regions = load_dataframe("crc_t3b_region_scores", root=root, cache_dir=cache_dir)
-    assert len(crc_qc) == 4 and len(crc_regret) == 2 and len(crc_regions) == 80
-    crc_regret.to_csv(out / "crc_t3b_summary.csv", index=False)
-    summary_stats["crc_t3b_runs"] = len(crc_regions)
-
-    # 4. Verify H4 independent same-donor DLPFC Visium repeats & spot audit
+    # 3. Verify H4 independent same-donor DLPFC Visium repeats & spot audit
     h4_gene = load_dataframe("h4_per_gene", root=root, cache_dir=cache_dir)
     h4_sum = load_dataframe("h4_repeat_summary", root=root, cache_dir=cache_dir)
     h4_spots = load_dataframe("h4_spot_audit", root=root, cache_dir=cache_dir)
@@ -407,7 +399,6 @@ def reproduce_all(
         f"PASS: {summary['cohorts']} cohorts, {summary['wts_estimates']} WTS estimates, "
         f"{summary['t3a_method_rows']} T3a method-rows, {summary['regret_summaries']} regret summaries, "
         f"{summary['signflip_tests']} sign-flip tests, {summary['h1_tests']} H1 tests, "
-        f"{summary['depth_settings']} depth settings, {summary['crc_t3b_runs']} CRC T3b runs, "
-        f"and {summary['h4_donors_verified']} H4 donors verified."
+        f"{summary['depth_settings']} depth settings, and {summary['h4_donors_verified']} H4 donors verified."
     )
     return summary

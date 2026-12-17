@@ -1,5 +1,5 @@
 default_hf_repo: yueguangpo/RealPanel-ST
-version: 0.2.0
+version: 0.2.1
 license: CC-BY-4.0
 configs:
   benchmark_panels:
@@ -15,8 +15,8 @@ configs:
     - panel_sha256
     parquet_glob: data/benchmark_panels/*.parquet
   cohorts:
-    description: Cohort registry for 13 common cohorts plus separate CRC pairing
-    rows: 14
+    description: Cohort registry for the 13 common benchmark cohorts (Table II)
+    rows: 13
     columns:
     - cohort_id
     - display_name
@@ -28,99 +28,6 @@ configs:
     - common_methods
     - t3b_tier
     parquet_glob: data/cohorts/*.parquet
-  crc_t3b_decisions:
-    description: CRC two-donor held-out landmark and joint QC gate decisions
-    rows: 2
-    columns:
-    - donor
-    - heldout_landmarks
-    - landmark_bands
-    - landmark_median_um
-    - landmark_p90_um
-    - landmark_count_pass
-    - landmark_median_pass
-    - landmark_p90_pass
-    - passes_all_joint_metrics
-    - failed_metrics
-    parquet_glob: data/crc_t3b_decisions/*.parquet
-  crc_t3b_gene_scores:
-    description: Per-gene CRC T3b regional Spearman scores
-    rows: 16000
-    columns:
-    - donor
-    - role
-    - condition
-    - method
-    - gene
-    - spearman
-    - constant_truth
-    - constant_prediction
-    parquet_glob: data/crc_t3b_gene_scores/*.parquet
-  crc_t3b_paired_contrasts:
-    description: CRC paired regional contrasts
-    rows: 10
-    columns:
-    - test_donor
-    - method
-    - delta
-    - lo
-    - hi
-    parquet_glob: data/crc_t3b_paired_contrasts/*.parquet
-  crc_t3b_qc:
-    description: CRC two-donor 512 um joint regional QC summary
-    rows: 4
-    columns:
-    - donor
-    - role
-    - candidate_WTS_positions
-    - covered_positions
-    - coverage
-    - candidate_grid_regions
-    - qualifying_regions
-    - qc_genes
-    - qc_constant_genes
-    - qc_median_spearman
-    - coverage_pass
-    - regions_pass
-    - qc_spearman_pass
-    parquet_glob: data/crc_t3b_qc/*.parquet
-  crc_t3b_region_scores:
-    description: CRC 512 um regional scores across donors, roles, conditions, and
-      5 methods
-    rows: 80
-    columns:
-    - donor
-    - role
-    - condition
-    - method
-    - regions
-    - positions
-    - score
-    - constant_truth
-    - constant_prediction
-    parquet_glob: data/crc_t3b_region_scores/*.parquet
-  crc_t3b_regret:
-    description: CRC P2CRC<->P5CRC five-method cross-platform selection regret
-    rows: 2
-    columns:
-    - calibration_donor
-    - test_donor
-    - T0_selected
-    - T1_selected
-    - xenium_best
-    - T0_regret
-    - T1_regret
-    - D
-    - lo
-    - hi
-    - fixed_lo
-    - fixed_hi
-    - fixed_spatial_lo
-    - fixed_spatial_hi
-    - spatial_blocks
-    - target_blocks
-    - tau_b_same_region
-    parquet_glob: data/crc_t3b_regret/*.parquet
   depth_curves:
     description: Five-depth x four-rule x six-method scores and paired contrasts across
       3 directions (360 rows)
@@ -167,7 +74,7 @@ configs:
     parquet_glob: data/depth_pairwise_intervals/*.parquet
   depth_winner_margins:
     description: Uniform-thinning winner, runner-up, gaps, resampling frequencies,
-      and simultaneous separation (15 rows)
+      and simultaneous bounds (Table III, 15 rows)
     rows: 15
     columns:
     - direction
@@ -225,7 +132,7 @@ configs:
     - bootstrap_probability_of_point_choices
     parquet_glob: data/expected_cohort_atlas_regret/*.parquet
   expected_cohort_regret_13:
-    description: Frozen 13-cohort T3a regret recomputation table (Table 2 / S5)
+    description: Frozen 13-cohort T3a regret table (Table IV, Fig. 5A)
     rows: 13
     columns:
     - dataset
@@ -310,7 +217,7 @@ configs:
     - random_method_regret
     parquet_glob: data/expected_regret_summary/*.parquet
   expected_replay_cases_28:
-    description: Frozen 28-case T3a regret recomputation table (Fig. 4A)
+    description: Frozen 28-case T3a regret table (Fig. 4A)
     rows: 28
     columns:
     - dataset
@@ -331,7 +238,7 @@ configs:
     parquet_glob: data/expected_replay_cases_28/*.parquet
   expected_scope_regret_summary:
     description: Frozen 3-scope regret summary (all 13, separate-source 6, omit pancreas
-      5)
+      5; Fig. 5B)
     rows: 3
     columns:
     - scope
@@ -345,7 +252,7 @@ configs:
     - hi
     parquet_glob: data/expected_scope_regret_summary/*.parquet
   expected_signflip_results:
-    description: Frozen 6 exact 9-source-group sign-flip tests
+    description: Frozen 6 exact 9-source-group sign-flip tests (Fig. 4B)
     rows: 6
     columns:
     - endpoint
@@ -409,7 +316,7 @@ configs:
     parquet_glob: data/fixed_targets/*.parquet
   frozen_provenance:
     description: SHA-256 provenance manifest of frozen upstream workspace inputs
-    rows: 118
+    rows: 112
     columns:
     - project_relative_file
     - bytes
@@ -438,7 +345,7 @@ configs:
     - spots
     parquet_glob: data/h4_bins/*.parquet
   h4_filter_flow:
-    description: H4 geometric exclusion flow table
+    description: H4 geometric exclusion flow table (Table V)
     rows: 8
     columns:
     - donor
@@ -449,6 +356,7 @@ configs:
     parquet_glob: data/h4_filter_flow/*.parquet
   h4_group_quality:
     description: H4 included vs excluded spot UMI/feature/mitochondrial quality summary
+      (Table V)
     rows: 44
     columns:
     - donor
@@ -487,7 +395,7 @@ configs:
     - nonpositive
     parquet_glob: data/h4_repeat_summary/*.parquet
   h4_spot_audit:
-    description: H4 3,200-spot geometric filtering and QC audit table
+    description: H4 3,200-spot geometric filtering and QC audit table (Table V)
     rows: 3200
     columns:
     - donor
@@ -506,7 +414,7 @@ configs:
     - depth_bin_um
     parquet_glob: data/h4_spot_audit/*.parquet
   h4_target_detection_audit:
-    description: H4 before/after target gene list and detection audit
+    description: H4 before/after target gene list and detection audit (Table V)
     rows: 2
     columns:
     - donor

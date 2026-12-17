@@ -87,7 +87,7 @@ def main():
     parser.add_argument("--repo-id", required=True, help="Target Hugging Face dataset repo ID (e.g. user/RealPanel-ST)")
     parser.add_argument("--token", default=None, help="Hugging Face write token (or set HF_TOKEN env var)")
     parser.add_argument("--private", action="store_true", help="Create/keep repository private")
-    parser.add_argument("--commit-message", default="Upload RealPanel-ST v0.2.0 benchmark dataset", help="Hub commit message")
+    parser.add_argument("--commit-message", default="Upload RealPanel-ST v0.2.1 benchmark dataset", help="Hub commit message")
     parser.add_argument("--dry-run", action="store_true", help="Validate locally without uploading")
     args = parser.parse_args()
     upload(args.dataset_dir.resolve(), args.repo_id, args.token, args.private, args.commit_message, args.dry_run)

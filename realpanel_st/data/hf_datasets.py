@@ -23,7 +23,7 @@ DEFAULT_HF_REPO = os.environ.get("REALPANEL_ST_DATASET", "yueguangpo/RealPanel-S
 
 DATASET_CONFIGS: Dict[str, str] = {
     # Core registries
-    "cohorts": "Cohort registry for 13 common cohorts plus separate CRC pairing",
+    "cohorts": "Cohort registry for the 13 common benchmark cohorts (Table II)",
     "sample_sources": "Registered upstream sample accessions, URLs, and SHA-256 digests",
     "fixed_targets": "Frozen 200 test target genes and block labels per cohort (2,600 rows)",
     "benchmark_panels": "Ordered effective benchmark gene panels across 13 cohorts (143 panels)",
@@ -35,38 +35,31 @@ DATASET_CONFIGS: Dict[str, str] = {
     "wts_gene_scores": "Per-target WTS spatial Spearman scores (13 cohorts x donors x 7 conditions x 200 targets x 6 methods)",
     "t3a_gene_scores": "Per-target T3a replay spatial Spearman scores (28 cases x 200 targets x 6 methods)",
     "random_panel_null": "10,000 H1 random-panel null draws per cohort (130,000 rows)",
-    # Five-depth curves (DLPFC forward/reverse + Pancreas)
+    # Five-depth curves (DLPFC forward/reverse + Pancreas, Table III)
     "depth_curves": "Five-depth x four-rule x six-method scores and paired contrasts across 3 directions (360 rows)",
-    "depth_winner_margins": "Uniform-thinning winner, runner-up, gaps, resampling frequencies, and simultaneous separation (15 rows)",
+    "depth_winner_margins": "Uniform-thinning winner, runner-up, gaps, resampling frequencies, and simultaneous bounds (Table III, 15 rows)",
     "depth_pairwise_intervals": "Within-depth pairwise pointwise and simultaneous 95% intervals (DLPFC + Pancreas)",
     "depth_gene_scores": "Per-gene five-depth spatial Spearman scores (DLPFC forward + Pancreas)",
-    # Separate CRC T3b regional transfer
-    "crc_t3b_qc": "CRC two-donor 512 um joint regional QC summary",
-    "crc_t3b_decisions": "CRC two-donor held-out landmark and joint QC gate decisions",
-    "crc_t3b_regret": "CRC P2CRC<->P5CRC five-method cross-platform selection regret",
-    "crc_t3b_region_scores": "CRC 512 um regional scores across donors, roles, conditions, and 5 methods",
-    "crc_t3b_paired_contrasts": "CRC paired regional contrasts",
-    "crc_t3b_gene_scores": "Per-gene CRC T3b regional Spearman scores",
-    # H4 independent DLPFC same-donor section repeats
+    # H4 independent DLPFC same-donor section repeats (Table V, Fig. 6B-C)
     "h4_per_gene": "H4 same-donor DLPFC Visium repeat correlations across 200 targets and sensitivity modes",
     "h4_repeat_summary": "H4 median/IQR repeatability summaries across donors and sensitivity modes",
     "h4_bins": "H4 per-depth-band spot counts",
     "h4_atlas_summary": "H4 supplementary Br6432 three-block atlas check",
-    "h4_spot_audit": "H4 3,200-spot geometric filtering and QC audit table",
-    "h4_filter_flow": "H4 geometric exclusion flow table",
-    "h4_target_detection_audit": "H4 before/after target gene list and detection audit",
-    "h4_group_quality": "H4 included vs excluded spot UMI/feature/mitochondrial quality summary",
+    "h4_spot_audit": "H4 3,200-spot geometric filtering and QC audit table (Table V)",
+    "h4_filter_flow": "H4 geometric exclusion flow table (Table V)",
+    "h4_target_detection_audit": "H4 before/after target gene list and detection audit (Table V)",
+    "h4_group_quality": "H4 included vs excluded spot UMI/feature/mitochondrial quality summary (Table V)",
     # Frozen expected tables for automated numerical verification
     "expected_absolute_scores": "Frozen 546 main WTS absolute scores and intervals",
     "expected_primary_cohort_differences": "Frozen 13 WTS T1-minus-T0 primary cohort differences",
     "expected_t3a_case_scores": "Frozen 168 T3a case x method spatial Spearman scores",
     "expected_regret_summary": "Frozen 28 T3a regret summary rows across scopes and estimators",
-    "expected_signflip_results": "Frozen 6 exact 9-source-group sign-flip tests",
+    "expected_signflip_results": "Frozen 6 exact 9-source-group sign-flip tests (Fig. 4B)",
     "expected_panel_bias": "Frozen H1 panel attribute bias reference table",
     "expected_source_group_contributions": "Frozen per-source-group contributions for sign-flip enumeration",
-    "expected_cohort_regret_13": "Frozen 13-cohort T3a regret recomputation table (Table 2 / S5)",
-    "expected_replay_cases_28": "Frozen 28-case T3a regret recomputation table (Fig. 4A)",
-    "expected_scope_regret_summary": "Frozen 3-scope regret summary (all 13, separate-source 6, omit pancreas 5)",
+    "expected_cohort_regret_13": "Frozen 13-cohort T3a regret table (Table IV, Fig. 5A)",
+    "expected_replay_cases_28": "Frozen 28-case T3a regret table (Fig. 4A)",
+    "expected_scope_regret_summary": "Frozen 3-scope regret summary (all 13, separate-source 6, omit pancreas 5; Fig. 5B)",
     "expected_subgroup_weights": "Frozen source-restricted subset cohort weights (Fig. 5B)",
     "expected_cohort_atlas_regret": "Frozen per-cohort atlas regret diagnostic table",
 }

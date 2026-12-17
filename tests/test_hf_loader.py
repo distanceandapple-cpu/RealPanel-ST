@@ -26,7 +26,7 @@ def test_local_hf_dataset_if_provided():
     if not local_root or not Path(local_root).is_dir():
         pytest.skip("Set REALPANEL_ST_LOCAL_DATASET to run local Parquet dataset integration tests.")
     cohorts = load_dataframe("cohorts", root=local_root)
-    assert len(cohorts) == 14
+    assert len(cohorts) == 13
     wts, t3a = load_cohort_scores("Human_Breast", root=local_root)
     assert wts.shape == (1, 7, 200, 6)
     assert t3a.shape == (1, 200, 6)

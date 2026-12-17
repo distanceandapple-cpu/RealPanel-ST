@@ -10,7 +10,7 @@ from .data import (
 )
 from .interface import clean_object, inspect_query, score_objects, thin_counts
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "__version__",

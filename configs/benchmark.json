@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "track": "CRC13 historical R + post-Nov-22 manuscript extensions",
   "methods": [
     "Tangram",
@@ -58,7 +58,6 @@
     "DLPFC Br5314 → Br6432",
     "Pancreas HG1 → HG2"
   ],
-  "crc_t3b_cohort": "CRC_P2_P5",
   "h4_donors": [
     "Br5314",
     "Br6432"
