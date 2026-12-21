@@ -149,19 +149,6 @@ See [REPRODUCTION.md](REPRODUCTION.md) for table-by-table and figure-by-figure r
 
 ---
 
-## Citation
-
-```bibtex
-@article{realpanelst2026,
-  title={Input depth changes spatial gene imputation rankings in RealPanel-ST},
-  author={RealPanel-ST Authors},
-  year={2026},
-  note={Code and benchmark dataset v0.2.1}
-}
-```
-
----
-
 ## License
 
 - **Code**: [BSD-3-Clause](LICENSE)
